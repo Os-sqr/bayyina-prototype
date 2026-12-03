@@ -1,6 +1,6 @@
 # Bayyina prototype
 
-Clickable prototype of **Bayyina**, a proposed Arabic and English career guidance website for Saudi Arabia.
+Clickable prototype of Bayyina, a proposed Arabic and English career guidance website for Saudi Arabia.
 
 Open the prototype: https://os-sqr.github.io/bayyina-prototype/
 
