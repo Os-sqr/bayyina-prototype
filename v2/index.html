@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيّنة · Bayyina · v2 prototype</title>
+<meta name="description" content="Bayyina v2: a clickable career intelligence prototype with synthetic data and a simulated assistant.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // apply the saved theme and language before first paint to avoid a flash
+  try { const t = localStorage.getItem('bayyina.theme'), l = localStorage.getItem('bayyina.lang');
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" id="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="top">
+  <a class="brand" href="#assistant"><b>بيّنة</b><span>Bayyina</span></a>
+  <span class="pill" id="synthetic">نموذج أولي ببيانات اصطناعية</span>
+  <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <button class="icon-btn" id="langBtn" type="button">English</button>
+</header>
+<div class="frame">
+  <nav class="nav" id="nav"></nav>
+  <main id="main" tabindex="-1">
+    <noscript><p>This prototype needs JavaScript.</p></noscript>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="charts.js"></script>
+<script src="assistant.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

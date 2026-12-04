@@ -4,6 +4,8 @@ Clickable prototype of Bayyina, a proposed Arabic and English career guidance we
 
 Open the prototype: https://os-sqr.github.io/bayyina-prototype/
 
+A redesigned version 2, with five sectors, a simulated assistant and dark mode, is in [`v2/`](v2/) (https://os-sqr.github.io/bayyina-prototype/v2/). The version at the root is the one described in the IS 498 report.
+
 Bayyina is an IS 498 graduation project, Department of Information Systems, King Saud University. All data shown is illustrative; nothing is saved or sent.
 
 ## What it shows
