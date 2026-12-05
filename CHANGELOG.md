@@ -1,25 +1,25 @@
-# Changelog
+# سجل التغييرات
 
-## 5 Dec. 2026
+## 5 ديسمبر 2026
 
-Returns to the in-site updates described in the IS 498 report (Sections 1.4 and 9.4), and brings both versions in line with the report.
+يعود النموذج إلى التحديثات داخل الموقع كما يصفها تقرير IS 498 (القسمان 1.4 و9.4)، ويتطابق الإصداران مع التقرير.
 
-- **In-site updates only**: e-mail sign-up, the e-mail updates setting and the e-mail preview are removed, and the view is named In-site updates again.
-- **Account**: a simulated sign-in turns on answer history in the assistant, and the account can be deleted (UC-06).
-- **Version 2** (`v2/`): the same change; updates stay inside the site and the account uses a simulated sign-in.
+- **تحديثات داخل الموقع فقط**: حُذف التسجيل بالبريد الإلكتروني وخيار إرسال التحديثات بالبريد ومعاينة الرسالة، وعاد اسم الواجهة إلى «تحديثات داخل الموقع».
+- **الحساب**: تسجيل الدخول التجريبي يفعّل سجل الإجابات في المساعد، ويمكن حذف الحساب (UC-06).
+- **الإصدار الثاني** (`v2/`): التغيير نفسه؛ التحديثات داخل الموقع فقط، والحساب بتسجيل دخول تجريبي.
 
-## 4 Dec. 2026
+## 4 ديسمبر 2026
 
-- Adds a redesigned version 2 in `v2/`, with five sectors, a simulated assistant and dark mode.
+- إضافة إصدار ثانٍ بتصميم جديد في `v2/`، فيه خمسة قطاعات ومساعد تجريبي ووضع داكن.
 
-## 3 Dec. 2026
+## 3 ديسمبر 2026
 
-- First published version, covering UC-01 to UC-06 in Arabic and English.
-- Adds e-mail sign-up and the e-mail updates setting, removed again on 5 Dec. 2026.
+- أول إصدار منشور، يغطي UC-01 إلى UC-06 بالعربية والإنجليزية.
+- إضافة التسجيل بالبريد الإلكتروني وخيار إرسال التحديثات بالبريد، ثم حذفهما في 5 ديسمبر 2026.
 
-Known limits of the prototype, by design:
+حدود النموذج المقصودة:
 
-- All data is illustrative; there is no real model, retrieval or backend, and nothing is saved or sent.
-- The data steward role is simulated, with no real access control.
-- Answer history lasts for the session only (FR-18 is a Could requirement).
-- Refreshing the page resets it.
+- كل البيانات توضيحية؛ لا يوجد نموذج لغوي حقيقي ولا استرجاع ولا خادم، ولا يُحفظ أو يُرسل أي شيء.
+- دور أمين البيانات تجريبي، دون صلاحيات وصول حقيقية.
+- سجل الإجابات يبقى للجلسة فقط (FR-18 متطلب من فئة Could).
+- تحديث الصفحة يعيدها إلى بدايتها.

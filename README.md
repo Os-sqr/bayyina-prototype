@@ -1,51 +1,51 @@
-# Bayyina prototype
+# النموذج الأولي لـ «بيّنة»
 
-Clickable prototype of **Bayyina**, a proposed career guidance website for Saudi Arabia: it answers occupation questions from reviewed sources, counts skills in permitted job-ad samples, explains career connections and shows approved updates for followed domains inside the site.
+نموذج أولي تفاعلي لـ **بيّنة**، موقع مقترح للإرشاد المهني في المملكة العربية السعودية: يجيب عن أسئلة المهن من مصادر مراجَعة، ويحصي المهارات في عينات مصرَّح بها من إعلانات الوظائف، ويشرح الروابط المهنية، ويعرض التحديثات المعتمدة للمجالات التي يتابعها المستخدم داخل الموقع.
 
-Open the prototype: https://os-sqr.github.io/bayyina-prototype/
+افتح النموذج: https://os-sqr.github.io/bayyina-prototype/
 
-Bayyina is the IS 498 graduation project of Project 33, Department of Information Systems, King Saud University. All data shown is illustrative; nothing is saved or sent.
+«بيّنة» مشروع تخرج لمقرر IS 498 (المشروع رقم 33)، قسم نظم المعلومات، جامعة الملك سعود. كل البيانات المعروضة توضيحية، ولا يُحفظ أو يُرسل أي شيء.
 
-## What it shows
+## ماذا يعرض
 
-Six views, chosen from the tabs at the top of each screen:
+ست واجهات تختارها من التبويبات أعلى الشاشة:
 
-1. **Career assistant** (UC-01): ask about an occupation or a skill, see the source of every answer, and compare your skills with an occupation.
-2. **Explore occupations** (UC-01): choose your major and see suggested occupations, with the reason for each.
-3. **Market analytics** (UC-02): see how often each skill appears in the ad sample, filter by region, and read what the numbers do not show.
-4. **Career connections** (UC-03): see fictional organizations that match your major, skills and region, with the reason for each. You apply on the organization's own website.
-5. **In-site updates** (UC-04, UC-06): follow a domain, read its approved updates inside the site, sign in and delete the account.
-6. **Data review** (UC-05): follow how the data steward checks a batch before anything is published.
+1. **المساعد المهني** (UC-01): اسأل عن مهنة أو مهارة، وشاهد مصدر كل إجابة، وقارن مهاراتك بمهنة.
+2. **استكشاف المهن** (UC-01): اختر تخصصك وشاهد المهن المقترحة مع سبب كل اقتراح.
+3. **تحليلات السوق** (UC-02): شاهد عدد مرات ظهور كل مهارة في عينة الإعلانات، وصفِّ حسب المنطقة، واقرأ ما لا تعنيه الأرقام.
+4. **روابطك المهنية** (UC-03): شاهد جهات افتراضية تناسب تخصصك ومهاراتك ومنطقتك مع سبب كل منها. التقديم يكون في موقع الجهة نفسها.
+5. **تحديثات داخل الموقع** (UC-04 وUC-06): تابع مجالًا، واقرأ تحديثاته المعتمدة داخل الموقع، وسجّل الدخول واحذف الحساب.
+6. **مراجعة البيانات (للمسؤول)** (UC-05): تابع كيف يراجع أمين البيانات الدفعة قبل نشر أي شيء.
 
-Each view also shows its states, such as empty results, a locked publish step and confirmations, in Arabic (right to left) and English.
+تعرض كل واجهة حالاتها أيضًا، مثل النتائج الفارغة وقفل خطوة النشر ورسائل التأكيد، بالعربية (من اليمين لليسار) وبالإنجليزية.
 
-| Views | Use cases in the report |
+| الواجهات | حالات الاستخدام في التقرير |
 |---|---|
-| Career assistant, Explore occupations | UC-01 Career exploration and skills |
-| Market analytics | UC-02 Market evidence |
-| Career connections | UC-03 Career connections |
-| In-site updates | UC-04 In-site updates, UC-06 Account management |
-| Data review (steward) | UC-05 Evidence publication |
+| المساعد المهني، استكشاف المهن | UC-01 استكشاف المهن والمهارات |
+| تحليلات السوق | UC-02 أدلة السوق |
+| روابطك المهنية | UC-03 الروابط المهنية |
+| تحديثات داخل الموقع | UC-04 تحديثات داخل الموقع، UC-06 إدارة الحساب |
+| مراجعة البيانات (للمسؤول) | UC-05 نشر الأدلة |
 
-## Demo sign-in
+## تسجيل الدخول التجريبي
 
-- On In-site updates, **Sign in (simulated)** signs you in at once; no e-mail or password is asked.
-- Once signed in, you can keep answer history in the assistant, and **Delete simulated account and session data** removes the account and its data.
-- Data review is open to everyone here; the data steward role is simulated, with no real access control.
+- في واجهة «تحديثات داخل الموقع»، زر **تسجيل الدخول (تجريبي)** يسجّل دخولك مباشرة، دون بريد إلكتروني أو كلمة مرور.
+- بعد الدخول يمكنك حفظ سجل الإجابات في المساعد، وزر **حذف الحساب التجريبي وبيانات الجلسة** يحذف الحساب وبياناته.
+- واجهة مراجعة البيانات متاحة للجميع هنا؛ دور أمين البيانات تجريبي، دون صلاحيات وصول حقيقية.
 
-## Run it locally
+## التشغيل على جهازك
 
-The prototype is a single file with no build step and no dependencies. Download `index.html` and open it in a desktop browser (Chrome, Edge, Safari or Firefox). The button at the top switches between Arabic and English, and refreshing the page resets it.
+النموذج ملف واحد، بلا خطوات بناء ولا اعتماديات. نزّل `index.html` وافتحه في متصفح على الكمبيوتر (Chrome أو Edge أو Safari أو Firefox). الزر أعلى الصفحة يبدّل بين العربية والإنجليزية، وتحديث الصفحة يعيدها إلى بدايتها.
 
-## Files
+## الملفات
 
-| File | Purpose |
+| الملف | الغرض |
 |---|---|
-| `index.html` | The whole prototype: views, states and both languages |
-| `v2/` | A redesigned version 2 with five sectors, a simulated assistant and dark mode (https://os-sqr.github.io/bayyina-prototype/v2/); the report describes the version in `index.html` |
-| `README.md` | This file |
-| `CHANGELOG.md` | What changed in each published version |
+| `index.html` | النموذج كاملًا: الواجهات وحالاتها واللغتان |
+| `v2/` | إصدار ثانٍ بتصميم جديد فيه خمسة قطاعات ومساعد تجريبي ووضع داكن (https://os-sqr.github.io/bayyina-prototype/v2/)؛ التقرير يصف الإصدار الموجود في `index.html` |
+| `README.md` | هذا الملف |
+| `CHANGELOG.md` | ما تغيّر في كل إصدار منشور |
 
-## Team
+## الفريق
 
-Osama Alsaqer, Nasser Abanmy. Supervised by Dr. Bader Alkhamees.
+أسامة الصقر، ناصر أبانمي. بإشراف د. بدر الخميس.
