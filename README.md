@@ -14,7 +14,7 @@ Bayyina is an IS 498 graduation project, Department of Information Systems, King
 |---|---|
 | Career assistant, Explore occupations | UC-01 Career exploration and skills |
 | Market analytics, Career connections | UC-02 Market evidence, UC-03 Career connections |
-| Updates (with e-mail sign-up, the e-mail setting and account deletion), Data review | UC-04 Domain updates, UC-06 Account management, UC-05 Evidence publication |
+| In-site updates (with sign-in and account deletion), Data review | UC-04 In-site updates, UC-06 Account management, UC-05 Evidence publication |
 
 The button at the top switches between Arabic and English, and refreshing the page resets it.
 

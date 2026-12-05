@@ -10,7 +10,7 @@
     sector: 'tech', role: 'data_analyst', profile: { major: 'is', region: 'riyadh', skills: ['sql', 'excel', 'comm'] },
     an: { sector: '', region: '', level: '', version: 0, compare: 'finance', explain: false },
     compareRole: '', chat: [], rated: {}, follows: ['tech'], read: new Set(),
-    acct: { email: '', draft: '', error: false, confirmed: false, on: false },
+    acct: { signed: false },
     rv: { stage: 0, decisions: {}, outcome: '' }, updates: D.HISTORY.slice()
   };
   const T = () => TXT[S.lang], nm = o => (S.lang === 'ar' ? o.ar : o.en), sk = id => D.SKILLS[id][S.lang === 'ar' ? 0 : 1];
@@ -163,23 +163,19 @@
   }
   function vUpdates() {
     const t = T(), a = S.acct, feed = S.updates.filter(u => S.follows.includes(u.sector)).slice().reverse();
-    const acct = !a.email ? `<label class="field">${t.email}<input id="email" type="email" dir="ltr" autocomplete="email" value="${esc(a.draft)}" placeholder="name@example.com" aria-describedby="emailHelp" ${a.error ? 'aria-invalid="true"' : ''}></label>
-        <p id="emailHelp" class="xs ${a.error ? '' : 'muted'}" style="${a.error ? 'color:var(--warn)' : ''}">${a.error ? t.emailBad : t.emailHelp}</p><button class="btn primary" data-act="signup">${t.signup}</button>`
-      : `<p class="small" role="status">${(a.confirmed ? t.confirmed : t.sentTo).replace('{e}', `<bdi>${esc(a.email)}</bdi>`)}</p>
-        <p class="chips">${a.confirmed ? '' : `<button class="btn primary" data-act="confirm">${t.confirm}</button>`}<button class="btn danger" data-act="delete">${t.deleteAcc}</button></p>`;
+    const acct = !a.signed ? `<p class="small muted" role="status">${t.notSigned}</p><p class="chips"><button class="btn primary" data-act="signin">${t.signin}</button></p>`
+      : `<p class="small" role="status">${t.signedIn}</p><p class="chips"><button class="btn danger" data-act="delete">${t.deleteAcc}</button></p>`;
     return head(t.upEyebrow, t.upTitle, t.upLead) +
       `<div class="split"><div>
         <section class="section"><h2>${t.follow}</h2><div class="chips" style="margin-top:12px">${D.SECTORS.map(s => `<button class="chip" data-act="follow" data-key="${s.id}" aria-pressed="${S.follows.includes(s.id)}">${nm(s)}</button>`).join('')}</div>
-          <p class="xs muted" style="margin-top:10px">${a.email ? '' : t.guestNote}</p></section>
+          <p class="xs muted" style="margin-top:10px">${a.signed ? '' : t.guestNote}</p></section>
         <section class="section"><h2>${t.latest}</h2><div class="feed" style="margin-top:12px">${feed.length ? feed.map(u => {
           const read = S.read.has(u.id), r = D.roleById[u.role];
-          return `<article class="update ${read ? '' : 'unread'}"><div class="chips" style="margin-bottom:8px"><span class="pill ok">${t.approvedOn} ${u.approved}</span><span class="pill quiet">${nm(D.SECTORS.find(s => s.id === u.sector))}</span>${a.on && u.id !== 'u0' ? `<span class="pill">${t.emailed}</span>` : ''}<span class="pill ${read ? 'quiet' : 'warn'}">${read ? t.read : t.unread}</span></div>
+          return `<article class="update ${read ? '' : 'unread'}"><div class="chips" style="margin-bottom:8px"><span class="pill ok">${t.approvedOn} ${u.approved}</span><span class="pill quiet">${nm(D.SECTORS.find(s => s.id === u.sector))}</span><span class="pill ${read ? 'quiet' : 'warn'}">${read ? t.read : t.unread}</span></div>
             <h3>${updateText(u)}</h3><p class="xs muted" style="margin:0">${D.SOURCES[u.source][S.lang]} · ${nm(r)}</p>
             ${read ? '' : `<button class="btn ghost" data-act="read" data-key="${u.id}" style="margin-top:6px">${t.markRead}</button>`}</article>`; }).join('') : `<p class="note">${t.noUpdates}</p>`}</div></section></div>
         <div><section class="section"><h2>${t.account}</h2><div style="margin-top:12px;display:grid;gap:10px">${acct}
-          <label class="check"><input type="checkbox" id="optIn" ${a.on ? 'checked' : ''} ${a.confirmed ? '' : 'disabled'}>${t.optIn}</label>
-          <p class="small muted" role="status">${a.on ? t.deliveryOn.replace('{e}', `<bdi>${esc(a.email)}</bdi>`) : t.deliveryOff}</p>
-          ${a.on ? `<details class="note"><summary>${t.preview}</summary><p class="small" style="margin:8px 0">${S.lang === 'ar' ? 'إلى' : 'To'}: <bdi>${esc(a.email)}</bdi><br>${feed[0] ? updateText(feed[0]) : t.noUpdates}</p><button class="btn ghost" data-act="unsub">${t.unsubscribe}</button></details>` : ''}</div></section></div></div>`;
+          <p class="small muted" role="status">${t.inSiteOnly}</p></div></section></div></div>`;
   }
 
   function vReview() {
@@ -261,10 +257,8 @@
     else if (act === 'apply') confirmDialog(t.applyTitle, t.applyText);
     else if (act === 'follow') { S.follows = S.follows.includes(key) ? S.follows.filter(x => x !== key) : S.follows.concat(key); render(); }
     else if (act === 'read') { S.read.add(key); render(); }
-    else if (act === 'signup') { const v = (S.acct.draft || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { S.acct.error = true; render('email'); return; } Object.assign(S.acct, { email: v, error: false, confirmed: false, on: false }); render(); }
-    else if (act === 'confirm') { S.acct.confirmed = true; render('optIn'); }
-    else if (act === 'unsub') { S.acct.on = false; render('optIn'); }
-    else if (act === 'delete') confirmDialog(t.delTitle, t.delText, t.confirmDel, () => { S.acct = { email: '', draft: '', error: false, confirmed: false, on: false }; S.follows = []; S.read = new Set(); render(); });
+    else if (act === 'signin') { S.acct.signed = true; render(); }
+    else if (act === 'delete') confirmDialog(t.delTitle, t.delText, t.confirmDel, () => { S.acct = { signed: false }; S.follows = []; S.read = new Set(); render(); });
     else if (act === 'load') { S.rv.stage = 2; render(); }
     else if (act === 'decide') { S.rv.decisions[key] = el.dataset.v; S.rv.outcome = ''; render(); }
     else if (act === 'publish') {
@@ -285,9 +279,7 @@
     else if (id === 'fRegion') { S.an.region = v; render('fRegion'); }
     else if (id === 'fLevel') { S.an.level = v; render('fLevel'); }
     else if (id === 'cmpSector') { S.an.compare = v; render('cmpSector'); }
-    else if (id === 'optIn') { S.acct.on = S.acct.confirmed && e.target.checked; render('optIn'); }
   });
-  document.addEventListener('input', e => { if (e.target.id === 'email') { S.acct.draft = e.target.value; if (S.acct.error) { S.acct.error = false; } } });
   document.addEventListener('submit', e => { if (e.target.id === 'composer') { e.preventDefault(); ask($('#q').value); } });
   document.addEventListener('DOMContentLoaded', () => {
     $('#langBtn').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; store('lang', S.lang); render('langBtn'); };

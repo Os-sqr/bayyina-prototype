@@ -14,7 +14,7 @@ All data is synthetic: occupations, skills, organizations, job ads and salary ra
 | Occupations (major suggestions, declared-skill and two-occupation comparison) | UC-01b, UC-01c |
 | Market analytics (five sectors, 21 occupations, filters, regional comparison with group sizes) | UC-02 |
 | Career connections | UC-03 |
-| Updates (follows, e-mail sign-up and opt-in, account deletion) | UC-04, UC-06 |
+| In-site updates (follows, simulated sign-in, account deletion) | UC-04, UC-06 |
 | Data review (load, checks, approve or reject, publish version 2) | UC-05 |
 
 Arabic and English, light and dark mode, desktop and phone.
