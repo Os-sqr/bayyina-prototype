@@ -43,7 +43,6 @@ The prototype is a single file with no build step and no dependencies. Download 
 |---|---|
 | `index.html` | The whole prototype: views, states and both languages |
 | `README.md` | This file |
-| `CHANGELOG.md` | What changed in each published version |
 
 ## Team
 
